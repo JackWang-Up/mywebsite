@@ -1,0 +1,98 @@
+/* Simple student-style theme */
+:root{
+  --bg: #f7fbff;
+  --card: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #0ea5a4; /* teal */
+  --accent-2: #ffd166; /* warm yellow */
+  --radius: 10px;
+  --container: 1000px;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg), #f2f7fb);
+  color:var(--text);
+  line-height:1.45;
+  padding-bottom:4rem;
+}
+
+/* layout */
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+.site-header{background:transparent;padding:1rem 0;position:sticky;top:0;z-index:40}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.brand{display:flex;gap:0.9rem;align-items:center}
+.avatar{width:64px;height:64px;border-radius:12px;object-fit:cover;border:3px solid var(--accent)}
+.name{margin:0;font-size:1.15rem}
+.tagline{margin:0;color:var(--muted);font-size:0.9rem}
+
+/* nav */
+.main-nav{
+  display:flex;align-items:center;gap:0.8rem;
+}
+.main-nav a{color:var(--text);text-decoration:none;padding:0.35rem 0.6rem;border-radius:8px}
+.main-nav a:hover{background:rgba(14,165,164,0.08)}
+.main-nav .cta{background:var(--accent);color:white;padding:0.4rem 0.7rem}
+.header-actions{display:flex;gap:0.5rem;align-items:center}
+.icon-btn{background:transparent;border:0;cursor:pointer;font-size:1.05rem}
+.nav-btn{display:none}
+
+/* main content */
+.card{background:var(--card);border-radius:var(--radius);padding:1rem;margin:1rem 0;box-shadow:0 6px 18px rgba(12,22,40,0.06)}
+.hero{display:flex;gap:1rem;align-items:flex-start}
+.hero-left{flex:1}
+.hero-right{width:260px}
+.small-profile ul{list-style:none;padding:0;margin:0}
+.small-profile li{padding:0.15rem 0}
+
+/* grids */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.project{padding:0.5rem;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfeff)}
+
+/* text */
+h1,h2,h3,h4{margin:0 0 0.5rem 0}
+p{margin:0.35rem 0}
+.muted{color:var(--muted);font-size:0.95rem}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:0.5rem;padding:0;list-style:none;margin:0}
+.skills li{background:rgba(14,165,164,0.08);padding:0.4rem 0.6rem;border-radius:20px}
+
+/* forms */
+form input, form textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid #e6eef2;margin:0.5rem 0}
+.form-row{display:flex;gap:0.5rem}
+.form-row input{flex:1}
+.button{background:var(--accent);color:white;padding:0.5rem 0.8rem;border-radius:8px;border:0;cursor:pointer}
+.button.ghost{background:transparent;border:1px solid rgba(12,22,40,0.06);color:var(--text)}
+
+/* footer */
+.site-footer{margin-top:2rem}
+.site-footer .container{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:900px){
+  .hero{flex-direction:column}
+  .hero-right{width:100%}
+  .grid-2{grid-template-columns:1fr}
+  .main-nav{position:fixed;inset:0;background:rgba(10,20,30,0.96);color:white;flex-direction:column;padding:2rem;transform:translateY(-100%);transition:transform .22s ease}
+  .main-nav a{color:white;font-size:1.1rem}
+  #nav-open{display:inline-block}
+  #nav-close{display:inline-block;background:transparent;border:0;color:white;font-size:1.6rem;align-self:flex-end}
+  .header-inner{align-items:center}
+}
+
+/* dark-ish theme when toggled */
+body.dark{
+  --bg: #071029;
+  --card: #071a2a;
+  --text: #e6f0f6;
+  --muted: #9fb5c6;
+  background:linear-gradient(180deg,#041026,#071029);
+}
